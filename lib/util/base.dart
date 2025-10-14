@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 abstract class BaseStatefulWidget extends StatefulWidget {
+  const BaseStatefulWidget({Key? key}) : super(key: key);
+
   String getTitle();
 
   Widget body(dynamic data);
@@ -10,18 +12,17 @@ abstract class BaseStatefulWidget extends StatefulWidget {
   Future<dynamic> future();
 
   @override
-  State<StatefulWidget> createState() => BaseState(getTitle());
+  State<BaseStatefulWidget> createState() => BaseState();
 }
 
 class BaseState extends State<BaseStatefulWidget> {
-  final String title;
-  late Future<dynamic> future;
-
-  BaseState(this.title);
+  late final String title;
+  late final Future<dynamic> future;
 
   @override
   void initState() {
     super.initState();
+    title = widget.getTitle();
     future = widget.future();
   }
 

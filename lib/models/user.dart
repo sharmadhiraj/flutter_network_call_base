@@ -4,14 +4,14 @@ class User {
   final String email;
   final String avatar;
 
-  User(this.id, this.name, this.email, this.avatar);
+  const User(this.id, this.name, this.email, this.avatar);
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
       json["id"],
-      json["first_name"] + " " + json["last_name"],
+      "${json["firstName"]}  ${json["lastName"]}",
       json["email"],
-      json["avatar"],
+      json["image"],
     );
   }
 

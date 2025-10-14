@@ -3,16 +3,16 @@ import 'dart:convert';
 import 'package:flutter_network_call_base/models/user.dart';
 import 'package:http/http.dart' as http;
 
-const String BASE_URL = "https://reqres.in/api/";
+const String baseUrl = "https://dummyjson.com/";
 
 Future<List<User>> getUserList() async {
-  final response = await http.get(Uri.parse("${BASE_URL}users?per_page=12"));
+  final response = await http.get(Uri.parse("${baseUrl}users?per_page=12"));
   var jsonData = json.decode(response.body);
-  return User.parseList(jsonData["data"]);
+  return User.parseList(jsonData["users"]);
 }
 
 Future<User> getUserDetail(int userId) async {
-  final response = await http.get(Uri.parse("${BASE_URL}users/$userId"));
+  final response = await http.get(Uri.parse("${baseUrl}users/$userId"));
   var jsonData = json.decode(response.body);
-  return User.fromJson(jsonData["data"]);
+  return User.fromJson(jsonData);
 }

@@ -5,6 +5,8 @@ import 'package:flutter_network_call_base/util/base.dart';
 import 'package:flutter_network_call_base/util/network.dart';
 
 class UserListScreen extends BaseStatefulWidget {
+  const UserListScreen({Key? key}) : super(key: key);
+
   @override
   Widget body(dynamic data) {
     return ListView.builder(
@@ -26,8 +28,8 @@ class UserListScreen extends BaseStatefulWidget {
           child: Card(
             child: ListTile(
               leading: CircleAvatar(
-                child: Image.network(user.avatar),
                 backgroundColor: Colors.transparent,
+                child: Image.network(user.avatar),
               ),
               title: Text(user.name),
               subtitle: Text(user.email),

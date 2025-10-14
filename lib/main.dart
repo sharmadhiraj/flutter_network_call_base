@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_network_call_base/screens/user_list.dart';
 
-void main() => runApp(MyApp());
+void main() => runApp(FlutterNetworkCallApp());
 
-class MyApp extends StatelessWidget {
+class FlutterNetworkCallApp extends StatelessWidget {
+  const FlutterNetworkCallApp({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

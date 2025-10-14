@@ -7,7 +7,7 @@ class UserDetailScreen extends BaseStatefulWidget {
   final int id;
   final String name;
 
-  UserDetailScreen(this.id, this.name);
+  const UserDetailScreen(this.id, this.name, {Key? key}) : super(key: key);
 
   @override
   Widget body(dynamic data) {
