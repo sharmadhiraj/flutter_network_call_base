@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_network_call_base/screens/user_list.dart';
+import 'package:flutter_network_call_base/features/users/user_list_screen.dart';
 
-void main() => runApp(FlutterNetworkCallApp());
+void main() => runApp(const NetworkCallApp());
 
-class FlutterNetworkCallApp extends StatelessWidget {
-  const FlutterNetworkCallApp({Key? key}) : super(key: key);
+class NetworkCallApp extends StatelessWidget {
+  const NetworkCallApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: UserListScreen(),
-      theme: ThemeData(useMaterial3: false),
+      title: "Network Call Base",
+      theme: ThemeData(colorSchemeSeed: Colors.indigo),
+      home: const UserListScreen(),
     );
   }
 }

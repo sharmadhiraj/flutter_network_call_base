@@ -4,18 +4,25 @@ class User {
   final String email;
   final String avatar;
 
-  const User(this.id, this.name, this.email, this.avatar);
+  const User({
+    required this.id,
+    required this.name,
+    required this.email,
+    required this.avatar,
+  });
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
-      json["id"],
-      "${json["firstName"]}  ${json["lastName"]}",
-      json["email"],
-      json["image"],
+      id: json["id"] as int,
+      name: "${json["firstName"]} ${json["lastName"]}",
+      email: json["email"] as String,
+      avatar: json["image"] as String,
     );
   }
 
-  static List<User> parseList(List<dynamic> list) {
-    return list.map((i) => User.fromJson(i)).toList();
+  static List<User> parseList(dynamic list) {
+    return (list as List)
+        .map((json) => User.fromJson(json as Map<String, dynamic>))
+        .toList();
   }
 }
